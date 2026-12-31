@@ -13,7 +13,7 @@ self.onmessage=async({data})=>{
       data.maps.forEach((pixels,i)=>run.upload(i+1,pixels));
       postMessage({ready:true});
     }else if(data.ink){
-      run.upload(4,data.ink,data.rows);
+      run.upload(4,data.ink,data.rows,data.widths);
     }else{
       const {w,h,time,play,reduced,serial}=data;
       const start=performance.now();

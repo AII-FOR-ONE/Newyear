@@ -56,6 +56,14 @@ V shadeEarth(float u,float v,V normal,int side){
  V map=vec(surface[pos]),night=vec(lights[pos]);
  U cloudrow=y/2*1024;int xc=int(x*.5f+spin);
  float cloud=(clouds[cloudrow+(xc&1023)]&255)*.003922f;
+ if(mode==0||mode==3){
+  float tx=u*1024+spin,ty=v*512;
+  int x0=(int(floor(tx))+1024)&1023,x1=(x0+1)&1023;
+  int y0=min(511,max(0,floor(ty)))*1024,y1=int(min(y0+1024,511*1024));
+  float a=lerp(clouds[y0+x0]&255,clouds[y0+x1]&255,fract(tx));
+  float b=lerp(clouds[y1+x0]&255,clouds[y1+x1]&255,fract(tx));
+  cloud=lerp(a,b,fract(ty))*(1.f/255);
+ }
  float shadow=(clouds[cloudrow+((xc+3)&1023)]&255)*.003922f;
  V land=map*V{.66,.77,.92}*(1-shadow*.56f);
  V albedo=mix(land,V{235,241,250},cloud*.98f);

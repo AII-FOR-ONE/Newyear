@@ -1,5 +1,7 @@
 #pragma once
 static int rows=3;
+static float widths[7]={.81,.81,.81,.81,.81,.81,.81};
+API void lineWidth(int i,float value){if(i>=0&&i<7)widths[i]=min(.82f,max(.01f,value));}
 API void setRows(int n){rows=n;}
 V shadeWall(float u,float v,V col){
  if(u<0){
@@ -44,6 +46,7 @@ void skyline(){
   }
  }
 }
+static V seam;
 void actorMesh(ID id,V origin,Mat rot,V scale,V color){
  V key=mode==3?unit({-.75,.31,-.71}):unit({-.54,.68,-.83});
  V back=unit({.75,.72,-.66});
@@ -51,6 +54,14 @@ void actorMesh(ID id,V origin,Mat rot,V scale,V color){
  for(U i=0;i<obj[id].nv;i++){
   Vertex v=obj[id].data[i];
   V p=origin+rot*(v.pos*scale);
+  if(id==Grip||id==Palm){
+    // Tuck the wrist inside the sleeve opening, preserving the knuckles.
+    V off=p-origin;
+    float d=dot(off,seam),blend=S(-.038f,-.005f,d);
+    V lateral=off-seam*d;
+    float fit=min(1,.022f/max(.001f,len(lateral)));
+    p=origin+seam*min(.014f,d)+lateral*lerp(1,fit,blend);
+  }
   V n=unit(rot*V{v.n.x/scale.x,v.n.y/scale.y,v.n.z/scale.z});
   V view=unit(eye-p);
   float lit=max(0,dot(n,key)),edge=sq(1-sat(abs(dot(view,n)))),blue=sat(dot(n,back));
@@ -71,7 +82,7 @@ void actorMesh(ID id,V origin,Mat rot,V scale,V color){
 const V skin={191,112,73},coat={34,44,60},jacket={104,48,32};
 void arm(V shoulder,V elbow,V wrist,V col){
  V e=elbow-wrist,b=shoulder-elbow;
- actorMesh(Sleeve,wrist-unit(e)*.017,alignY(e),{.626f,.04f,.626f},col*.54f);
+ actorMesh(Sleeve,wrist-unit(e)*.010,alignY(e),{.586f,.04f,.586f},col*.54f);
  actorMesh(Sleeve,elbow,alignY(b),{1,len(b),1},col);
  actorMesh(Sleeve,wrist,alignY(e),{.75f,len(e),.75f},col);
 }
@@ -130,15 +141,18 @@ void rooftop(){
  float writing=rows*S(.06f,3.22f,t);
  float f=fract(writing);
  float lift=S(.85f,1,f);
- inkX=.094f+.81f*(sat(f/.89f)-lift);
+ float advance=widths[int(min(6,floor(writing)))]*sat(f/.82f);
+ inkX=.09f+advance*(1-lift);
  inkY=(381+82*(floor(writing)+lift))/1198.f;
- progress=t>3.17f?10:floor(writing)+inkX;
+ progress=t>3.17f?10:floor(writing)+.09f+advance+.008f;
  V tip=base+V{.245f*(inkX-.5f),.001f+.016f*lift*(1-lift)*4+.119f*look,.28665f*(inkY-.5f)+.0028f*sin(t*86)+.083f*look};
- V wrist=tip+V{.143,.051,.101},left={-.14f,.356f,-.288f};
+ V wrist=tip+V{.147,.051,.104},left={-.14f,.356f,-.288f};
  page(base,rx(-pi*.5f),.245,0);
  arm({.197,.453,0},{.30,.22,-.112},wrist,coat);
  arm({-.197,.453,0},{-.306,.22,-.112},left,coat);
- actorMesh(Palm,left,ry(.039)*rx(-.094),white,skin);
+ seam=unit(V{-.306,.22,-.112}-left);
+ actorMesh(Palm,left,ry(.025)*rx(-.096),white,skin);
+ seam=unit(V{.30,.22,-.112}-wrist);
  actorMesh(Grip,wrist,{},white,skin);
  Mat rot=alignY({.67f+.048f*sin(t*21),.81f,.54f+.032f*cos(t*16)});
  actorMesh(Pen,tip,rot,white*.245,{18,20,27});
@@ -152,6 +166,7 @@ void rooftop(){
  V hand=mix({-.401,.688,.22},{-.229,.533,.092},tap);
  hand=mix(hand,{-.367,.861,-.234},look);
  arm(other+V{.194,.467,0},mix({-.33,.391,.29},{-.42,.607,-.07},look),hand,jacket);
+ seam=unit(mix({-.33,.391,.29},{-.42,.607,-.07},look)-hand);
  actorMesh(Palm,hand,ry(-.24)*rx(.93*look-.088*tap),white,skin);
  arm(other+V{-.19,.46,0},other+V{-.27,.194,0},other+V{-.258,-.06,-.11},jacket);
 }

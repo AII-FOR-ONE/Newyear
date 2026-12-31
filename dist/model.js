@@ -34,11 +34,11 @@ export async function renderer(wasm,glb){
   geometry(glb,api);
   api.init();
   return {
-    upload(slot,pixels,rows){
+    upload(slot,pixels,rows,widths=[]){
       const length=[0,2048*1024,2048*1024,1024*512,1024*1198][slot];
       if(pixels.length!==length*4)throw Error('Map size mismatch');
       mem.set(pixels,api.buffer(slot));
-      if(slot===4)api.setRows(rows);
+      if(slot===4){api.setRows(rows);widths.forEach((w,i)=>api.lineWidth(i,w));api.bakeInk()}
     },
     frame(w,h,time,play,reduced=false){
       api.render(w,h,time,+play,+reduced);

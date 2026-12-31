@@ -117,9 +117,23 @@ void initSky(){
 enum Shading {Solid,Globe,Letter,Building,Stone};
 V shadeEarth(float u,float v,V n,int s);
 V shadeWall(float u,float v,V col);
+static U tiny[128*149];
+static float paperWidth;
+API void bakeInk(){
+ for(int y=0;y<149;y++)for(int x=0;x<128;x++){
+   V sum={};
+   for(int j=0;j<8;j++)for(int i=0;i<8;i++)sum=sum+vec(ink[(y*8+j)*1024+x*8+i]);
+   tiny[y*128+x]=rgb(sum*(1.f/64));
+ }
+}
 V shadePaper(float u,float v,V color){
  int x=min(1023,max(0,u*1024)),y=min(1197,max(0,v*1198));
  V tex=vec(ink[y*1024+x]);
+ if(mode==2){
+  V soft=vec(tiny[int(min(148,y>>3))*128+(x>>3)]);
+  tex=mix(soft,tex,S(56,258,paperWidth));
+  color=color*mix({1,.83,.71},white,S(32,185,paperWidth));
+ }
  int row=(y-324)/82;
  if(progress<7&&y>=324&&row<7&&row+u>progress)tex={255,241,211};
  float shade=1;
@@ -166,6 +180,7 @@ template<Shading kind> void raster(ID id,int side=0){
  for(U i=0;i<mesh.ni;i+=3)triangle<kind>(points[p[i]],points[p[i+1]],points[p[i+2]],side);
 }
 void page(V origin,Mat rot,float scale,float bend){
+ paperWidth=project(origin).iz*focus*scale;
  for(U i=0;i<obj[Page].nv;i++){
   Vertex vert=obj[Page].data[i];
   V p=vert.pos;

@@ -19,9 +19,9 @@ async function loadMap(name){
   return surface.getImageData(0,0,w,h).data;
 }
 function sendInk(){
-  const ink=texture(1024,1198),rows=imprint(ink.canvas,letter);
+  const ink=texture(1024,1198),widths=[],rows=imprint(ink.canvas,letter,widths);
   const pixels=ink.getImageData(0,0,1024,1198).data;
-  worker.postMessage({ink:pixels,rows},[pixels.buffer]);
+  worker.postMessage({ink:pixels,rows,widths},[pixels.buffer]);
 }
 function unavailable(){
   failed=true;worker?.terminate();

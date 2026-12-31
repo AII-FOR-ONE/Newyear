@@ -1,4 +1,4 @@
-export function imprint(canvas,{to,from,message}){
+export function imprint(canvas,{to,from,message},widths=[]){
   const p=canvas.getContext('2d');
   p.fillStyle='#fff1d3';p.fillRect(0,0,1024,1198);
   p.strokeStyle='#b48b55';p.lineWidth=2;p.strokeRect(24,24,976,1150);
@@ -15,7 +15,9 @@ export function imprint(canvas,{to,from,message}){
   }
   lines.push(line);
   for(let i=0;i<7;i++){
-    p.fillText((lines[i]||'')+(i===6&&lines.length>7?'…':''),92,383+82*i,840);
+    const text=(lines[i]||'')+(i===6&&lines.length>7?'…':'');
+    widths.push(p.measureText(text).width/1024);
+    p.fillText(text,92,383+82*i,840);
     p.fillStyle='#c9b58f';p.fillRect(92,398+82*i,840,1.5);p.fillStyle='#12203b';
   }
   p.textAlign='right';p.fillText('จาก  '+from,913,1010,768);
