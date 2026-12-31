@@ -130,4 +130,4 @@ window.addEventListener('hashchange',()=>location.reload());
 window.addEventListener('resize',resizePaper);
 document.fonts.ready.then(resizePaper);
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.dataset.mode==='play')finish()});
-if(!navigator.connection?.saveData) setTimeout(prepare,800);
+prepare();

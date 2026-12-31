@@ -1,12 +1,19 @@
 # Orbit Letters • 2027
-A Thai New Year postcard with an original 20.7 second interactive web sequence. The recipient opens a sealed letter or reads it directly. The demo is available at /#demo.
+
+A Thai New Year letter with an original 21.65-second realtime 3D sequence. Use /#demo to try the recipient view.
 
 ## Run
-Serve dist over HTTPS or localhost (e.g. python -m http.server 8000 --directory dist). No compilation or private credentials required. Vercel publishes dist. The backend uses the public Supabase publishable key and the policies in database/letters.sql. A letter is encrypted in the browser with AES-GCM using a newly generated 256-bit key. Keep the complete link private. The fragment includes the decryption key. Recipients can forward it, and anyone with the full link can read it. If storage fails a longer link carries the ciphertext too. There is no account, tracking, or automatic expiry.
+Serve dist over HTTPS or localhost (e.g. python -m http.server 8000 --directory dist). Vercel publishes the prebuilt dist folder. No build step or private credentials needed. The backend uses the Supabase publishable key and policies in database/letters.sql. A letter is encrypted in the browser with AES-GCM using a newly generated 256-bit key. Keep the complete link private. The URL fragment includes the decryption key. Anyone with the full link can read or forward it. If storage fails a longer link carries the ciphertext too. There is no account, tracking or automatic expiry.
 
 ## Scene
-- main.js handles writing, preview, delivery and receiving. post.js handles storage. story.js handles shots and timing.
-- space.js and light.js animate Blender geometry, atmospheric scattering, city lighting, impact and paper flight. The two rooftop shots use original still photography-style art with camera motion, an insert of the animated pen and the sender's text, subtitles and native Thai speech where installed.
-- Run blender -b -P art/build.py from the repository root to regenerate dist/assets/orbit.glb. Draco is unnecessary. basic.js uses two baked views of the same spheres for devices without WebGL 2.
-- Earth diffuse, clouds and light maps adapted from the Three.js examples planet textures. https://github.com/mrdoob/three.js/tree/dev/examples/textures/planets
-- Three.js 0.180.0 with GLTFLoader bundled via esbuild, local Fontsource fonts and licenses in dist/assets/NOTICES.txt. Original score and stills.
+- main.js handles writing and receiving. post.js handles storage. story.js handles timing, reduced motion, the original score and on-device Thai speech if available.
+- model.js reads the named Blender objects in assets/stage.glb. projector.js runs a WebAssembly software rasterizer in a worker. A perspective camera, triangles with a depth buffer, UV maps, moving joints, vertex lighting and procedural materials produce the shots. The 2D context presents the finished frame and paints the text texture. Rendering resolution adapts to worker frame time.
+- engine/actors.h stages the POV pen shot and rooftop. impact.h uses equal masses, radius 1, GM 1 and time unit sqrt(R³/GM). Integrate the closing orbit with velocity Verlet backwards from separation 2 and relative speed 1.22. First contact occurs at 12.12 s. The collision uses an approximation of the merged volume with axial deformation and damping. Ejecta are paired massless tracers in a softened central gravity field. The thermal front, light, plasma and orbiting paper are art-directed effects. Time is compressed. This is not a hydrodynamical or thermal simulation.
+
+## Rebuild only if editing sources
+- Install ziglang 0.13.0 in the active Python environment, then run sh engine/build.sh to regenerate dist/renderer.wasm.
+- Blender 4.3.2 builds the mesh. Download the following CC0 MPFB core data files from https://github.com/makehumancommunity/mpfb2/tree/113dd36d0fc07068651ce4a9b12e9afd437e0f8e/src/mpfb/data into one directory, using their basenames. Use 3dobjs/base.obj, rigs/standard/weights.mixamo.json and targets/macrodetails/asian-male-young.target.gz. Set CAST_PATH to the absolute path of that directory and run blender -b -t 2 -P art/build.py from the repository root.
+- Earth diffuse, cloud and night-light UV textures adapted from https://github.com/mrdoob/three.js/tree/dev/examples/textures/planets. Local Fontsource fonts and notices in dist/assets/NOTICES.txt.
+
+## Smoke test
+Test the letter editor, portrait and landscape shots, a long Thai letter, replay, skip and a round trip from a new link in a second browser. Repeat with reduced motion. Inspect the sky at 8.35 s, first contact, molten remnant and the foreground letter at 21 s.
