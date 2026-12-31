@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 93">
+<g fill="none" stroke="#392c24" stroke-width="1.35" transform="rotate(-13 64 40)" opacity=".85">
+<circle cx="51" cy="42" r="36"/><circle cx="51" cy="42" r="33"/><circle cx="51" cy="42" r="23" stroke-dasharray="1 2"/>
+<path d="M24 34h54m-54 16h54M93 31c24 12 33-7 67 8M94 37c24 12 33-7 67 8M94 43c24 12 33-7 67 8M94 49c24 12 33-7 67 8M91 55c24 12 33-7 67 8"/>
+<path id="ar" stroke="none" d="M25 43a26 26 0 0 1 52 0"/><path id="bo" stroke="none" d="M21 42a30 30 0 0 0 60 0"/>
+<g fill="#392c24" font-family="serif" stroke="none" text-anchor="middle" letter-spacing="1.2" font-size="8"><text><textPath href="#ar" startOffset="50%">ORBIT POST</textPath></text><text><textPath href="#bo" startOffset="50%">BANGKOK</textPath></text><text x="51" y="45" font-weight="bold" letter-spacing=".2" font-size="9">01 JAN 2027</text>
+<path d="m51 20 1.4 5.7L58 27l-5.6 1.4L51 33l-1.4-4.6L44 27l5.6-1.3zM51 52l1 4 4 1-4 1-1 4-1-4-4-1 4-1Z"/></g></g></svg>

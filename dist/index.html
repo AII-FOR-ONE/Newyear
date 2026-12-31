@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#040a16">
+  <meta name="referrer" content="no-referrer">
+  <title>Orbit Letters — Happy New Year 2027</title>
+  <meta name="description" content="ส่งคำอวยพรปีใหม่ข้ามจักรวาล ผ่านจดหมายที่เดินทางจากโลกหนึ่งไปถึงอีกโลก">
+  <meta property="og:title" content="Orbit Letters · Happy New Year 2027">
+  <meta property="og:description" content="จดหมายข้ามจักรวาลฉบับนี้กำลังเดินทางไปหาเธอ">
+  <meta property="og:image" content="https://after-the-collision.vercel.app/assets/skyline.webp">
+  <link rel="icon" href="./assets/mark.svg">
+  <link rel="preload" href="./assets/orbit.webp" as="image">
+  <link rel="preload" href="./assets/great-vibes-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./letter.css">
+  <script type="module" src="./main.js"></script>
+</head>
+<body data-mode="write">
+<svg width="0" height="0" class="defs" aria-hidden="true">
+ <symbol id="send" viewBox="0 0 24 24"><path d="m21.8 2.6-7.1 19.1-4-8.3-8.5-3.9zM10.7 13.4 21.8 2.6"/></symbol>
+ <symbol id="spark" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0c1.3 10 2 10.7 12 12-10 1.3-10.7 2-12 12-1.3-10-2-10.7-12-12C10 10.7 10.7 10 12 0Z"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M7 4.8v14.4L19 12Z" stroke-linejoin="round"/></symbol>
+ <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+ <symbol id="repeat" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1.3 7M3 4v6h6"/></symbol>
+ <symbol id="share-icon" viewBox="0 0 24 24"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8 10.5 15 6.5M8 13.5l7 4"/></symbol>
+ <symbol id="pen" viewBox="0 0 24 24"><path d="m2 22 3-10 9-4 3 3-4 9zM14 8l5-6 3 3-5 6M2 22l6.5-6.5"/><circle cx="10" cy="14" r="1.6"/></symbol>
+</svg>
+<div class="sky" aria-hidden="true"></div>
+<section id="cinema" aria-label="การเดินทางของจดหมาย" hidden>
+  <div id="writer" class="frame"></div><div id="city" class="frame"></div>
+  <div id="universe"><div id="fallback"></div><canvas id="space"></canvas></div>
+  <div id="glare"></div><div id="shade"></div>
+  <div id="words" aria-live="polite"></div>
+  <div id="bar"><div id="time"></div></div>
+  <button type="button" id="skip">ข้าม <svg class="icon"><use href="#play"/><path d="M20 5v14"/></svg></button>
+</section>
+<canvas id="dust" aria-hidden="true"></canvas>
+<header>
+  <a class="brand" href="./"><img src="./assets/mark.svg" alt="" width="48" height="46">Orbit Letters</a>
+  <nav>
+    <button type="button" id="sound" aria-label="ปิดเสียง" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9z"/><path class="on" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button>
+    <button type="button" id="help" aria-label="วิธีส่งจดหมาย"><svg class="icon" viewBox="0 0 24 24"><path d="M7.8 8a4.2 4 0 1 1 6.9 3.1c-2 1.4-2.7 1.7-2.7 3.7M12 19v.25"/></svg></button>
+  </nav>
+</header>
+<main>
+  <form id="letter" novalidate>
+    <div class="stack">
+      <article class="sheet">
+        <div class="frank" aria-hidden="true"><div class="postage"><div></div></div><img src="./assets/frank.svg" alt=""></div>
+        <div class="greeting"><h1>Happy New Year</h1>
+          <div class="year"><i></i><svg class="icon"><use href="#spark"/></svg>2027<svg class="icon"><use href="#spark"/></svg><i></i></div>
+        </div>
+        <label class="line to">ถึง<input id="to" aria-label="ชื่อผู้รับ" maxlength="40" placeholder="ชื่อผู้รับ" autocomplete="off"></label>
+        <textarea id="message" aria-label="คำอวยพรปีใหม่" maxlength="500" placeholder="เขียนคำอวยพรปีใหม่ที่นี่..." spellcheck="false" required></textarea>
+        <div class="under"><button id="idea" type="button"><svg class="icon" viewBox="0 0 24 24"><use href="#spark" x="1" y="4" width="16" height="16"/><use href="#spark" x="13" y="0" width="10" height="10"/><use href="#spark" x="16" y="14" width="7" height="7"/></svg>สุ่มคำอวยพร</button><output id="count" for="message">0 / 500</output></div>
+        <label class="line from">จาก<input id="from" aria-label="ชื่อผู้ส่ง" maxlength="40" placeholder="ชื่อของคุณ" autocomplete="off"></label>
+        <img src="./assets/constellation.svg" alt="" class="stars">
+        <img src="./assets/seal.webp" alt="" class="seal">
+      </article>
+    </div>
+    <div class="actions" id="compose">
+      <button class="primary" id="submit" type="submit"><svg class="icon"><use href="#send"/></svg>ส่งจดหมาย</button>
+      <button type="button" class="ghost" id="preview"><svg class="icon"><use href="#play"/></svg>ดูตัวอย่าง</button>
+    </div>
+    <div class="actions" id="after" hidden>
+      <button type="button" class="primary" id="share"><svg class="icon"><use href="#share-icon"/></svg>แชร์จดหมาย</button>
+      <button type="button" class="ghost" id="replay"><svg class="icon"><use href="#repeat"/></svg>ดูอีกครั้ง</button>
+      <button type="button" class="ghost" id="edit"><svg class="icon"><use href="#pen"/></svg><span>แก้ไข</span></button>
+    </div>
+  </form>
+  <section id="arrival" hidden>
+    <div class="envelope"><img src="./assets/seal.webp" alt=""></div>
+    <h2 id="recipient">จดหมายข้ามจักรวาล</h2>
+    <p id="arrivalNote">กำลังรับจดหมาย…</p>
+    <button type="button" class="primary" id="open" disabled><svg class="icon"><use href="#mail"/></svg>เปิดจดหมาย</button>
+    <button type="button" id="read" class="ghost">อ่านทันที</button>
+  </section>
+</main>
+<dialog id="info">
+  <form method="dialog"><button aria-label="ปิด" class="close">×</button></form>
+  <section id="instructions">
+    <h2>ส่งจดหมายข้ามจักรวาล</h2>
+    <p>เขียนถึงคนพิเศษ หรือแตะ “สุ่มคำอวยพร” เพื่อเริ่มต้น คุณเปลี่ยนข้อความได้ทุกคำ</p>
+    <p>แตะ “ดูตัวอย่าง” เพื่อชมเรื่องราวโดยไม่บันทึก เมื่อพร้อมให้กด “ส่งจดหมาย” แล้วเลือก “แชร์จดหมาย” เพื่อส่งลิงก์ให้ผู้รับ</p>
+    <p>ทุกคนที่มีลิงก์เต็มจะเปิดอ่านได้ กรุณาแชร์เฉพาะกับคนที่คุณต้องการส่งให้</p>
+    <label class="check"><input type="checkbox" id="reduce"> ลดการเคลื่อนไหวและแสงวาบ</label>
+  </section>
+  <section id="sharing" hidden>
+    <h2>ส่งต่อคำอวยพร</h2>
+    <p>ทุกคนที่มีลิงก์นี้เปิดจดหมายของคุณได้</p>
+    <input id="link" readonly aria-label="ลิงก์จดหมาย">
+    <button type="button" class="primary" id="copy">คัดลอกลิงก์</button>
+    <button type="button" class="ghost" id="native">แชร์ผ่านแอป</button>
+  </section>
+</dialog>
+<div id="notice" role="status" hidden></div>
+<audio id="score" src="./assets/score.mp3" preload="none" playsinline></audio>
+</body>
+</html>
